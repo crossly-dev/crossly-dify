@@ -1,0 +1,13 @@
+identity:
+  name: marketplace_health
+  author: crossly
+  label:
+    en_US: "Marketplace Health"
+description:
+  human:
+    en_US: "Every connected marketplace account and whether it needs a new sign-in."
+  llm: "Every marketplace account with how it signs in (OAuth or browser session), when Crossly last saw it work, and its expiry forecast. Use it to find marketplaces that need the seller to sign in again."
+parameters: []
+extra:
+  python:
+    source: tools/marketplace_health.py

@@ -1,0 +1,22 @@
+identity:
+  name: get_listing
+  author: crossly
+  label:
+    en_US: "Get Listing"
+description:
+  human:
+    en_US: "Get one listing with its status on every marketplace."
+  llm: "Get one Crossly listing by its UUID, with its platform rows (status, price and URL on each marketplace)."
+parameters:
+  - name: listing_id
+    type: string
+    required: true
+    label:
+      en_US: "Listing ID"
+    human_description:
+      en_US: "Crossly listing UUID."
+    llm_description: "Crossly listing UUID."
+    form: llm
+extra:
+  python:
+    source: tools/get_listing.py

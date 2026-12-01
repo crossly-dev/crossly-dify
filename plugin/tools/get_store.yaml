@@ -1,0 +1,13 @@
+identity:
+  name: get_store
+  author: crossly
+  label:
+    en_US: "Get Store"
+description:
+  human:
+    en_US: "Show the signed-in Crossly seller, store and token scopes."
+  llm: "Identity check: returns the Crossly seller, store and the scopes of the token. Call first to confirm the connection."
+parameters: []
+extra:
+  python:
+    source: tools/get_store.py

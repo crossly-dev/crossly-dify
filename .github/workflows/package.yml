@@ -1,0 +1,63 @@
+# Builds the .difypkg with Dify's own CLI, runs the Marketplace's package validator
+# (langgenius/dify-marketplace-toolkit) on it, and attaches it to a release on v* tags.
+name: package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install runtime requirements and import every module
+        working-directory: plugin
+        run: |
+          python -m pip install -q -r requirements.txt
+          python - <<'PY'
+          import importlib, pathlib
+          mods = ["main", "crossly_client", "provider.crossly"] + [f"tools.{p.stem}" for p in pathlib.Path("tools").glob("*.py")]
+          for m in mods:
+              importlib.import_module(m)
+          print(f"imported {len(mods)} modules")
+          PY
+      - name: Every tool listed in the provider has a yaml and a python file
+        working-directory: plugin
+        run: |
+          status=0
+          for y in $(yq '.tools[]' provider/crossly.yaml); do
+            [ -f "$y" ] || { echo "::error::missing $y"; status=1; }
+            py=$(yq '.extra.python.source' "$y"); [ -f "$py" ] || { echo "::error::missing $py"; status=1; }
+          done
+          exit $status
+      - name: Package with the Dify plugin CLI
+        run: |
+          gh release download -R langgenius/dify-plugin-daemon --pattern dify-plugin-linux-amd64 --dir /tmp/dify
+          chmod +x /tmp/dify/dify-plugin-linux-amd64
+          VERSION=$(yq '.version' plugin/manifest.yaml)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          /tmp/dify/dify-plugin-linux-amd64 plugin package ./plugin -o "crossly-$VERSION.difypkg"
+          ls -l "crossly-$VERSION.difypkg"
+      - name: Dify Marketplace package validation
+        run: |
+          gh repo clone langgenius/dify-marketplace-toolkit /tmp/toolkit -- -q --depth 1
+          python3 /tmp/toolkit/validator/validate-difypkg.py "crossly-$VERSION.difypkg" --output-dir /tmp/report
+          cat /tmp/report/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crossly-difypkg
+          path: crossly-*.difypkg
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          gh release create "$GITHUB_REF_NAME" "crossly-$VERSION.difypkg" --title "$GITHUB_REF_NAME" --notes "Crossly plugin for Dify $VERSION. Built and validated by the package workflow." \
+            || gh release upload "$GITHUB_REF_NAME" "crossly-$VERSION.difypkg" --clobber

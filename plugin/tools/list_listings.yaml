@@ -1,0 +1,60 @@
+identity:
+  name: list_listings
+  author: crossly
+  label:
+    en_US: "List Listings"
+description:
+  human:
+    en_US: "List listings, optionally by marketplace, status or SKU."
+  llm: "List the seller's listings with their per-marketplace rows. Filter by platform (for example ebay, poshmark, mercari, depop), status (for example active, sold, draft) or exact sku."
+parameters:
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: "Marketplace"
+    human_description:
+      en_US: "Marketplace id, for example ebay, poshmark, mercari, depop, etsy."
+    llm_description: "Marketplace id, for example ebay, poshmark, mercari, depop, etsy."
+    form: llm
+  - name: status
+    type: string
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "Listing status, for example active, sold or draft."
+    llm_description: "Listing status, for example active, sold or draft."
+    form: llm
+  - name: sku
+    type: string
+    required: false
+    label:
+      en_US: "SKU"
+    human_description:
+      en_US: "Exact SKU match."
+    llm_description: "Exact SKU match."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Listings per page, 1 to 100 (default 25)."
+    llm_description: "Listings per page, 1 to 100 (default 25)."
+    form: llm
+    default: 25
+  - name: page
+    type: number
+    required: false
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Page number, from 1."
+    llm_description: "Page number, from 1."
+    form: llm
+    default: 1
+extra:
+  python:
+    source: tools/list_listings.py

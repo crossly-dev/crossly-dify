@@ -1,0 +1,38 @@
+identity:
+  author: crossly
+  name: crossly
+  label:
+    en_US: Crossly
+  description:
+    en_US: Crosslisting for resellers. Crosspost listings to eBay, Poshmark, Mercari, Depop, Etsy and more, and manage inventory, orders, offers and sales.
+  icon: icon.svg
+  tags:
+    - business
+    - productivity
+credentials_for_provider:
+  crossly_pat:
+    type: secret-input
+    required: true
+    label:
+      en_US: Crossly personal access token
+    placeholder:
+      en_US: crossly_pat_live_...
+    help:
+      en_US: Create one in Crossly under Settings, API and webhooks, Personal access tokens. Grant only the scopes your app needs.
+    url: https://crossly.net/settings/api/tokens/new
+tools:
+  - tools/get_store.yaml
+  - tools/find_inventory.yaml
+  - tools/list_listings.yaml
+  - tools/get_listing.yaml
+  - tools/crosspost_listings.yaml
+  - tools/list_orders.yaml
+  - tools/sales_summary.yaml
+  - tools/list_offers.yaml
+  - tools/respond_to_offer.yaml
+  - tools/marketplace_health.yaml
+  - tools/failed_delists.yaml
+  - tools/adjust_stock.yaml
+extra:
+  python:
+    source: provider/crossly.py

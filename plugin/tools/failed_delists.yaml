@@ -1,0 +1,46 @@
+identity:
+  name: failed_delists
+  author: crossly
+  label:
+    en_US: "Failed Delists"
+description:
+  human:
+    en_US: "Recent sales where the item is still live on another marketplace."
+  llm: "Recent sales (newest first) with what happened on every other marketplace the item was listed on. With status failed, these are items still live elsewhere after selling, which risks a double sale."
+parameters:
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "Sale-level filter (default failed)."
+    llm_description: "Sale-level filter (default failed)."
+    form: llm
+    default: "failed"
+    options:
+      - value: failed
+        label:
+          en_US: "failed"
+      - value: pending
+        label:
+          en_US: "pending"
+      - value: done
+        label:
+          en_US: "done"
+      - value: all
+        label:
+          en_US: "all"
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Sales per page, 1 to 100 (default 25)."
+    llm_description: "Sales per page, 1 to 100 (default 25)."
+    form: llm
+    default: 25
+extra:
+  python:
+    source: tools/failed_delists.py

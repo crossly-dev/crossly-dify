@@ -1,0 +1,67 @@
+identity:
+  name: list_orders
+  author: crossly
+  label:
+    en_US: "List Orders"
+description:
+  human:
+    en_US: "List orders across marketplaces, for example the ones waiting to ship."
+  llm: "List the seller's orders across all marketplaces with sale price, fees, SKU and line items. Filter by status (pending, shipped, delivered, refunded, cancelled) and platform."
+parameters:
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "Order status."
+    llm_description: "Order status."
+    form: llm
+    options:
+      - value: pending
+        label:
+          en_US: "pending"
+      - value: shipped
+        label:
+          en_US: "shipped"
+      - value: delivered
+        label:
+          en_US: "delivered"
+      - value: refunded
+        label:
+          en_US: "refunded"
+      - value: cancelled
+        label:
+          en_US: "cancelled"
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: "Marketplace"
+    human_description:
+      en_US: "Marketplace id, for example ebay or poshmark."
+    llm_description: "Marketplace id, for example ebay or poshmark."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Orders per page, 1 to 100 (default 25)."
+    llm_description: "Orders per page, 1 to 100 (default 25)."
+    form: llm
+    default: 25
+  - name: page
+    type: number
+    required: false
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Page number, from 1."
+    llm_description: "Page number, from 1."
+    form: llm
+    default: 1
+extra:
+  python:
+    source: tools/list_orders.py

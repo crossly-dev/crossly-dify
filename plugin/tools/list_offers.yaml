@@ -1,0 +1,52 @@
+identity:
+  name: list_offers
+  author: crossly
+  label:
+    en_US: "List Offers"
+description:
+  human:
+    en_US: "List buyer offers on the seller's Crossly storefront listings."
+  llm: "List buyer offers on the seller's Crossly marketplace listings, newest first. One offer can cover several listings (a bundle). Filter by status, usually pending."
+parameters:
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "Offer status."
+    llm_description: "Offer status."
+    form: llm
+    default: "pending"
+    options:
+      - value: pending
+        label:
+          en_US: "pending"
+      - value: accepted
+        label:
+          en_US: "accepted"
+      - value: declined
+        label:
+          en_US: "declined"
+      - value: countered
+        label:
+          en_US: "countered"
+      - value: expired
+        label:
+          en_US: "expired"
+      - value: withdrawn
+        label:
+          en_US: "withdrawn"
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Offers to return (default 25)."
+    llm_description: "Offers to return (default 25)."
+    form: llm
+    default: 25
+extra:
+  python:
+    source: tools/list_offers.py

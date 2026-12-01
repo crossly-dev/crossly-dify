@@ -1,0 +1,50 @@
+identity:
+  name: respond_to_offer
+  author: crossly
+  label:
+    en_US: "Respond to Offer"
+description:
+  human:
+    en_US: "Accept, decline or counter a pending offer."
+  llm: "Accept, decline or counter a pending buyer offer on a Crossly storefront listing. Accepting lets the buyer buy at that price. Always confirm with the user before calling."
+parameters:
+  - name: offer_id
+    type: string
+    required: true
+    label:
+      en_US: "Offer ID"
+    human_description:
+      en_US: "Offer UUID from List Offers."
+    llm_description: "Offer UUID from List Offers."
+    form: llm
+  - name: action
+    type: select
+    required: true
+    label:
+      en_US: "Action"
+    human_description:
+      en_US: "What to do with the offer."
+    llm_description: "What to do with the offer."
+    form: llm
+    options:
+      - value: accept
+        label:
+          en_US: "accept"
+      - value: decline
+        label:
+          en_US: "decline"
+      - value: counter
+        label:
+          en_US: "counter"
+  - name: counter_price
+    type: number
+    required: false
+    label:
+      en_US: "Counter price"
+    human_description:
+      en_US: "Counter price in the store currency (for example 42.50). Required for counter."
+    llm_description: "Counter price in the store currency (for example 42.50). Required for counter."
+    form: llm
+extra:
+  python:
+    source: tools/respond_to_offer.py

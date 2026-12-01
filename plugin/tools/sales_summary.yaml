@@ -1,0 +1,32 @@
+identity:
+  name: sales_summary
+  author: crossly
+  label:
+    en_US: "Sales Summary"
+description:
+  human:
+    en_US: "Sales, revenue, fees and net profit for the last N days, overall and by marketplace."
+  llm: "Headline sales KPIs for the last N calendar days (today included): sales count, revenue and fees in dollars, net profit in cents, plus the same numbers per marketplace. Use these totals instead of adding up orders."
+parameters:
+  - name: days
+    type: number
+    required: false
+    label:
+      en_US: "Days"
+    human_description:
+      en_US: "Calendar days back, today included: 1 = today, 7 = week, 30 = month (default 30, max 365)."
+    llm_description: "Calendar days back, today included: 1 = today, 7 = week, 30 = month (default 30, max 365)."
+    form: llm
+    default: 30
+  - name: tz
+    type: string
+    required: false
+    label:
+      en_US: "Time zone"
+    human_description:
+      en_US: "IANA time zone for day boundaries, for example America/New_York (default UTC)."
+    llm_description: "IANA time zone for day boundaries, for example America/New_York (default UTC)."
+    form: llm
+extra:
+  python:
+    source: tools/sales_summary.py

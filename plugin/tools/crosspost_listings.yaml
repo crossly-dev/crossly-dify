@@ -1,0 +1,31 @@
+identity:
+  name: crosspost_listings
+  author: crossly
+  label:
+    en_US: "Crosspost Listings"
+description:
+  human:
+    en_US: "Crosspost one or more listings to more marketplaces."
+  llm: "Crosspost existing Crossly listings to more marketplaces. Publishing is asynchronous: the response lists queued jobs, not live listings. Marketplaces the listing is already live on are skipped. This publishes real listings; confirm with the user first."
+parameters:
+  - name: listing_ids
+    type: string
+    required: true
+    label:
+      en_US: "Listing IDs"
+    human_description:
+      en_US: "Comma-separated Crossly listing UUIDs."
+    llm_description: "Comma-separated Crossly listing UUIDs."
+    form: llm
+  - name: platforms
+    type: string
+    required: true
+    label:
+      en_US: "Marketplaces"
+    human_description:
+      en_US: "Comma-separated marketplace ids, for example poshmark,mercari,depop."
+    llm_description: "Comma-separated marketplace ids, for example poshmark,mercari,depop."
+    form: llm
+extra:
+  python:
+    source: tools/crosspost_listings.py

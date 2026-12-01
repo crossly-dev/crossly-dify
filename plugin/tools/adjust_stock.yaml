@@ -1,0 +1,86 @@
+identity:
+  name: adjust_stock
+  author: crossly
+  label:
+    en_US: "Adjust Stock"
+description:
+  human:
+    en_US: "Change an inventory item's available stock with a reason."
+  llm: "Adjust one inventory item's available stock. Send either delta (signed change, +3 received, -1 damaged) or set_to (the count to end at), never both, and a reason matching the direction. The new count is pushed to linked marketplaces. Confirm with the user first."
+parameters:
+  - name: item_id
+    type: string
+    required: true
+    label:
+      en_US: "Inventory item ID"
+    human_description:
+      en_US: "Inventory item UUID from Find Inventory."
+    llm_description: "Inventory item UUID from Find Inventory."
+    form: llm
+  - name: reason
+    type: select
+    required: true
+    label:
+      en_US: "Reason"
+    human_description:
+      en_US: "Why the stock changes."
+    llm_description: "Why the stock changes."
+    form: llm
+    options:
+      - value: received
+        label:
+          en_US: "received"
+      - value: found
+        label:
+          en_US: "found"
+      - value: returned
+        label:
+          en_US: "returned"
+      - value: recount
+        label:
+          en_US: "recount"
+      - value: correction
+        label:
+          en_US: "correction"
+      - value: damaged
+        label:
+          en_US: "damaged"
+      - value: lost
+        label:
+          en_US: "lost"
+      - value: written_off
+        label:
+          en_US: "written_off"
+      - value: transfer
+        label:
+          en_US: "transfer"
+  - name: delta
+    type: number
+    required: false
+    label:
+      en_US: "Change"
+    human_description:
+      en_US: "Signed change to available stock. Send this or set_to."
+    llm_description: "Signed change to available stock. Send this or set_to."
+    form: llm
+  - name: set_to
+    type: number
+    required: false
+    label:
+      en_US: "Set to"
+    human_description:
+      en_US: "The available count to end at. Send this or delta."
+    llm_description: "The available count to end at. Send this or delta."
+    form: llm
+  - name: note
+    type: string
+    required: false
+    label:
+      en_US: "Note"
+    human_description:
+      en_US: "Optional note for the stock ledger."
+    llm_description: "Optional note for the stock ledger."
+    form: llm
+extra:
+  python:
+    source: tools/adjust_stock.py

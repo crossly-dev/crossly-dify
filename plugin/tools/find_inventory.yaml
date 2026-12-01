@@ -1,0 +1,60 @@
+identity:
+  name: find_inventory
+  author: crossly
+  label:
+    en_US: "Find Inventory"
+description:
+  human:
+    en_US: "Search inventory items by title, brand or SKU."
+  llm: "Search the seller's inventory (the source-of-truth catalog, separate from per-marketplace listings). Returns items with ids, quantity and the marketplaces each is live on. Use it to find an item id before crossposting or adjusting stock."
+parameters:
+  - name: search
+    type: string
+    required: false
+    label:
+      en_US: "Search"
+    human_description:
+      en_US: "Words to match in title, brand or SKU."
+    llm_description: "Words to match in title, brand or SKU."
+    form: llm
+  - name: sku
+    type: string
+    required: false
+    label:
+      en_US: "SKU"
+    human_description:
+      en_US: "Exact SKU match."
+    llm_description: "Exact SKU match."
+    form: llm
+  - name: status
+    type: string
+    required: false
+    label:
+      en_US: "Status"
+    human_description:
+      en_US: "Item status filter, for example active or archived."
+    llm_description: "Item status filter, for example active or archived."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Limit"
+    human_description:
+      en_US: "Items per page, 1 to 100 (default 25)."
+    llm_description: "Items per page, 1 to 100 (default 25)."
+    form: llm
+    default: 25
+  - name: page
+    type: number
+    required: false
+    label:
+      en_US: "Page"
+    human_description:
+      en_US: "Page number, from 1."
+    llm_description: "Page number, from 1."
+    form: llm
+    default: 1
+extra:
+  python:
+    source: tools/find_inventory.py
