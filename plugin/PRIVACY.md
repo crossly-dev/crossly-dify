@@ -24,6 +24,6 @@ Crossly account through the Crossly API.
 
 ## Your control
 
-- Grant the token only the scopes the app needs, and revoke it any time in Crossly under Settings, API and webhooks.
+- Grant the token only the scopes the app needs, and revoke it any time in Crossly under Settings, API & developers.
 
 Crossly privacy policy: https://crossly.net/legal/privacy. Questions: support@crossly.net.
